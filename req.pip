@@ -1,0 +1,7 @@
+Django==5.2
+mysqlclient==2.2.7
+django-filer==3.3.0
+easy-thumbnails==2.10.1
+django-admin-sortable2==2.2.5
+Pillow==11.1.0
+django-crispy-forms
