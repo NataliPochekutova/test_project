@@ -1,0 +1,229 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Космическое агентство | Лендинг</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+
+    <!-- Slick Slider CSS -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"
+    />
+
+    <!-- Пользовательские стили -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+    <!-- Шрифты Google -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+</head>
+<body>
+<!-- ДЕСKТОП ВЕРСИЯ -->
+<div class="desktop-version">
+  <div class="container">
+    <header class="header d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom">
+      <a href="/" class="logo-link d-flex align-items-center mb-2 mb-md-5 text-decoration-none">
+        <div class="logo-circle">
+          <img src="{% static 'images/img.png' %}" alt="Логотип" class="logo-img" />
+        </div>
+      </a>
+      <ul class="nav-links mb-2 mb-md-0">
+        <li><a href="#" class="nav-link">Преимущества</a></li>
+        <li><a href="#" class="nav-link">Фотографии</a></li>
+      </ul>
+      <div class="login-button">
+        <button type="button" class="btn btn-danger">Вход</button>
+      </div>
+    </header>
+  </div>
+
+
+  <section class="main-section d-flex flex-column align-items-center justify-content-center">
+    <div class="title-container">
+      <h1 class="main-title">Космическое агентство</h1>
+    </div>
+    <div class="title-container">
+      <p class="subtitle-text">
+        Национальное управление по аэронавтике и исследованию космического пространства
+        — ведомство, относящееся к федеральному правительству США и подчиняющееся
+        непосредственно президенту США.
+      </p>
+    </div>
+
+
+    <div class="content-block">
+      <div class="earth-image-container">
+        <img src="{% static 'images/earth.png' %}" alt="Земля" class="earth-image" />
+      </div>
+      <div class="info-blocks">
+        <div class="card-row">
+          <div class="card-item">
+            <img src="{% static 'images/shuttle.png' %}" alt="Шаттл" class="card-icon" />
+            <div class="card-text">Спейс шаттлы — пилотируемые корабли</div>
+          </div>
+          <div class="card-item">
+            <img src="{% static 'images/telescope.png' %}" alt="Телескоп" class="card-icon" />
+            <div class="card-text">Лучшее телескопическое оборудование</div>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="card-item">
+            <img src="{% static 'images/moon.png' %}" alt="Луна" class="card-icon" />
+            <div class="card-text">Исследовательские станции на Луне — шаг к новым открытиям!</div>
+          </div>
+          <div class="card-item">
+            <img src="{% static 'images/medal.png' %}" alt="Медаль" class="card-icon" />
+            <div class="card-text">Золотая медаль по научным исследованиям</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="photos-title-container">
+      <h3 class="photos-title">Фотографии</h3>
+    </div>
+
+    <div class="slider-wrapper">
+      <div class="slider-for">
+        {% for slide in slides %}
+        <div>
+          <img src="{{ slide.image.url }}" alt="{{ slide.title }}" class="slide-image" />
+        </div>
+        {% endfor %}
+      </div>
+      <div class="slider-nav">
+        {% for slide in slides %}
+        <div>
+          <img src="{{ slide.image.url }}" alt="{{ slide.title }}" class="thumb-image" />
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- МОБИЛЬНАЯ ВЕРСИЯ -->
+<div class="mobile-version">
+  <div class="container">
+    <header class="d-flex justify-content-between align-items-center py-3 mb-4 border-bottom">
+      <a href="/" class="d-flex align-items-center text-decoration-none">
+        <div class="logo-circle me-2">
+          <img src="{% static 'images/img.png' %}" alt="Логотип" class="logo-img" />
+        </div>
+      </a>
+      <div>
+        <button type="button" class="btn btn-danger btn-sm">Вход</button>
+      </div>
+    </header>
+  </div>
+
+
+  <div class="container">
+    <h1 class="text-center mb-3 mobile-title">Космическое агентство</h1>
+    <p class="text-center mb-4 mobile-subtitle">
+      Национальное управление по аэронавтике и исследованию космического пространства
+      — ведомство, относящееся к федеральному правительству США и подчиняющееся
+      непосредственно президенту США.
+    </p>
+
+
+    <div class="row mb-4 g-3">
+      <div class="col-6">
+        <div class="mobile-card p-2 h-100 text-center">
+          <img src="{% static 'images/shuttle.png' %}" class="mobile-card-icon mb-2" alt="Шаттл" />
+          <div class="mobile-card-text">Спейс шаттлы — пилотируемые корабли</div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="mobile-card p-2 h-100 text-center">
+          <img src="{% static 'images/telescope.png' %}" class="mobile-card-icon mb-2" alt="Телескоп" />
+          <div class="mobile-card-text">Лучшее телескопическое оборудование</div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="mobile-card p-2 h-100 text-center">
+          <img src="{% static 'images/moon.png' %}" class="mobile-card-icon mb-2" alt="Луна" />
+          <div class="mobile-card-text">Исследовательские станции на Луне — шаг к новым открытиям!</div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="mobile-card p-2 h-100 text-center">
+          <img src="{% static 'images/medal.png' %}" class="mobile-card-icon mb-2" alt="Медаль" />
+          <div class="mobile-card-text">Золотая медаль по научным исследованиям</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-center mb-4 mt-4">
+      <img src="{% static 'images/earth.png' %}" class="img-fluid mobile-earth-image" alt="Земля">
+    </div>
+
+
+    <h3 class="text-center mb-3 mobile-photos-title">Фотографии</h3>
+
+    <div class="slider-wrapper mobile-slider-wrapper">
+      <div class="slider-for-mobile mb-3">
+        {% for slide in slides %}
+        <div>
+          <img src="{{ slide.image.url }}" alt="{{ slide.title }}" class="slide-image mobile-slide-image" />
+        </div>
+        {% endfor %}
+      </div>
+      <div class="slider-nav-mobile mb-4">
+        {% for slide in slides %}
+        <div>
+          <img src="{{ slide.image.url }}" alt="{{ slide.title }}" class="thumb-image mobile-thumb-image" />
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно для полноэкранной галереи -->
+<div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content bg-dark">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex align-items-center">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-12">
+              <div class="modal-slider"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Скрипты -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
